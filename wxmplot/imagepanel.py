@@ -99,16 +99,19 @@ class ImagePanel(BasePanel):
         self.data_range = [0, data.shape[1], 0, data.shape[0]]
         if contrast_level in (0, None):
             conf.contrast_level = 0
+        elif auto_contrast:
+            conf.contrast_level = 0.10
         else:
             conf.contrast_level = contrast_level
-        if auto_contrast:
-            conf.contrast_level = 0.10
-
         if conf.contrast_level not in (0, None):
             clevel = float(conf.contrast_level)
             imin, imax = np.percentile(data, [clevel, 100.0-clevel])
+            if (imax-imin) < 1.e-8:
+                imin, imax = data.min(), data.max()
             img = np.clip(data, imin, imax)
         else:
+            print("no image clip")
+
             img = data[:]
 
         if store_data:
@@ -432,7 +435,7 @@ class ImagePanel(BasePanel):
             self.indices_thread.join()
         ind = self.conf.indices
         mask = inside_poly(vertices,ind)
-        mask.shape = (self.conf.data.shape[0], self.conf.data.shape[1])
+        mask = mask.reshape(self.conf.data.shape[0], self.conf.data.shape[1])
         self.lasso = None
         self.canvas.draw()
         if hasattr(self.lasso_callback , '__call__'):

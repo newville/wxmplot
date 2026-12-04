@@ -336,7 +336,7 @@ class ImageMatrixFrame(BaseFrame):
     def on_corplot_lasso(self, data=None, selected=None, mask=None):
         self.sel_mask = mask
         try:
-            mask.shape = self.zoom_map1.shape
+            mask = mask.reshape(self.zoom_map1.shape)
             self.sel_mask = 0 * self.map1
             self.sel_mask[self.yzoom, self.xzoom] = mask
             self.dualimage_needs_update = True

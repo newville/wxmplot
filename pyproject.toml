@@ -60,9 +60,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/newville/wxmplot"
-Documentation = "https://newville.github.io/wxmplot"
-Tracker = "https://github.com/newville/wxmplot/issues"
+Homepage = "https://github.com/seescience/wxmplot"
+Documentation = "https://seescience.github.io/wxmplot"
+Tracker = "https://github.com/seescience/wxmplot/issues"
 
 [project.optional-dependencies]
 dev = ["build", "twine"]
